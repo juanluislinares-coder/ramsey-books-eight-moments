@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Cite el artículo con la referencia preferida. Please use the preferred citation."
+type: software
+repository-code: "https://github.com/juanluislinares-coder/ramsey-books-eight-moments"
+title: "Ocho momentos para reconocer un espectro en el problema de Ramsey para libros. Anexo en Lean 4"
+version: "1.0.0"
+license: Apache-2.0
+authors:
+  - family-names: "Linares Oyarzún"
+    given-names: "Juan Luis"
+    orcid: "https://orcid.org/0009-0007-6510-8409"
+keywords:
+  - "Ramsey numbers"
+  - "Conference graphs"
+  - "Spectral moments"
+  - "Lean 4"
+preferred-citation:
+  type: generic
+  doi: "10.5281/zenodo.25796120"
+  title: "Ocho momentos para reconocer un espectro en el problema de Ramsey para libros / Eight moments for spectral recognition in book Ramsey graphs"
+  authors:
+    - family-names: "Linares Oyarzún"
+      given-names: "Juan Luis"
+      orcid: "https://orcid.org/0009-0007-6510-8409"
+  year: 2026
+  version: "1.0.0"
+  license: CC-BY-4.0

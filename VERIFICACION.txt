@@ -1,0 +1,153 @@
+'Libro.Gemelos.cambio13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.caso13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.caso173' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.caso229' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.caso29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.caso293' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.caso53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.caso733' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.circulo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.clasificacion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.construye' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.cospectrales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.criterio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.distintos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.dobleGiro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.dosCuadrados' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.ejemplo13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.evita' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.exacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.excluye37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.familia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.familiaCompleta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.filas13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.fuerza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.isoModelo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.libre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.margen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.mismoMargen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.necesario' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.opuesta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.realizable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.separa' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.separacionDirecta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.siYSoloSi' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.signos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.unico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Gemelos.valor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.Salto.ochoDivide' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.apartados' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.caracteriza' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.cota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.criterioDos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.critico' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.cuentaCiclos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.deficit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.diferencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.energiaIgual' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.espectroCompleto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.extremo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.levanta' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.marcaCuatro' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.marcaTres' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.mismoCoste' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.momentos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.ocho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.parModelo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.particion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.residual' depends on axioms: [propext, Quot.sound]
+'Libro.Huella.saltoExacto' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.sinParticionPrevia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.todaLaClase' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.transferencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.transporte' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.transporteOcho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Huella.umbral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.Prisma.contraejemplo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.agudo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.bloqueCero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.certificado' depends on axioms: [propext]
+'Libro.Ocho.ciclosSinDesconexion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.cinco' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.componentes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.costeCero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.cotaEntera' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.cuadrilateros' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.desconexo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.interp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.limites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.mejoraRedondeo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.minimo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.ochoSinHipotesis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.octavo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.optimoPiso' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.porBloque' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.reconoce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.resultadoD' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.saldoEntero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.singular' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.trazas26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.trazasModelo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Ocho.triangulos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Orden.Conf.deficitDoble' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Orden.Conf.trazas' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Orden.ciclos26' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Orden.equivalencia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Orden.extraer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Orden.modeloDeCruce' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Orden.realizacionOcho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Orden.testigo13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Solapes.Vecindad.imposible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Libro.Solapes.Vecindad.varianza' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Balance
+replaying BaseLibros
+replaying Bloque
+replaying Bloques
+replaying Ciclos
+replaying Cierre
+replaying CierreComun
+replaying CierreOcho
+replaying Clasifica
+replaying Componentes
+replaying Controles
+replaying Cotas
+replaying Criticos
+replaying Cuarticas
+replaying Defecto
+replaying Desconexion
+replaying Duplicar
+replaying Energia
+replaying EnergiaD
+replaying Enlace
+replaying Enlace13
+replaying Entera
+replaying Espectral
+replaying EspectroGeneral
+replaying Exacta
+replaying Familia
+replaying FamiliaTotal
+replaying Filas13
+replaying Frontera
+replaying Generador
+replaying LibrosGeneral
+replaying Matriz26
+replaying Minimo
+replaying Modelo
+replaying ModeloOcho
+replaying NoIsos
+replaying Nucleo
+replaying Ocho
+replaying Optimo
+replaying Particion
+replaying PrimerMomento
+replaying Prisma
+replaying Reciproco
+replaying Recorridos
+replaying Rigidez
+replaying Salto
+replaying Trazas
+replaying UnicidadCruce
+replaying Valores
+replaying Vecindad

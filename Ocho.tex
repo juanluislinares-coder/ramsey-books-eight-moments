@@ -1,0 +1,354 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\ifdefined\English
+ \usepackage[english]{babel}
+ \newcommand{\B}[2]{#2}
+\else
+ \usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+ \newcommand{\B}[2]{#1}
+\fi
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,microtype,xcolor,fancyhdr}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=24pt,headsep=14pt,footskip=25pt]{geometry}
+\usepackage[colorlinks=true]{hyperref}
+\definecolor{ink}{HTML}{112D44}
+\definecolor{accent}{HTML}{006D68}
+\definecolor{faint}{HTML}{E6F1F0}
+\definecolor{mute}{HTML}{445969}
+\newcommand{\titletext}{\B{Ocho momentos para reconocer un espectro en el problema de Ramsey para libros}{Eight moments for spectral recognition in book Ramsey graphs}}
+\hypersetup{pdfauthor={Juan Luis Linares Oyarzún},pdftitle={\titletext},urlcolor=accent,linkcolor=accent}
+\pdfstringdefDisableCommands{\def\quad{ }}\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{mute}J.\,L. Linares Oyarzún\quad\href{https://doi.org/10.5281/zenodo.25796120}{\footnotesize DOI 10.5281/zenodo.25796120}}
+\fancyhead[R]{\sffamily\small\color{accent}\B{PREPUBLICACIÓN}{PREPRINT}\quad / \quad v1.0.0}
+\fancyfoot[L]{\sffamily\footnotesize\color{mute}\B{Teoría de Ramsey\enspace / \enspace Momentos espectrales}{Ramsey theory\enspace / \enspace Spectral moments}\quad\textbar\quad CC BY 4.0}
+\fancyfoot[R]{\sffamily\bfseries\color{accent}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{accent}\leaders\hrule height .55pt\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.6em}
+\linespread{1.10}\selectfont
+\newcommand{\hi}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newcommand{\head}[2]{\pdfbookmark[1]{\B{#1}{#2}}{s\thepage}{\sffamily\bfseries\color{ink}\fontsize{18}{22}\selectfont\raggedright\B{#1}{#2}\par}\vspace{5pt}}
+\newcommand{\sub}[2]{\par\medskip{\sffamily\bfseries\large\color{ink}\B{#1}{#2}\par}\nobreak}
+\newcommand{\thm}[2]{\hi{\B{Teorema #1.}{Theorem #1.}}\enspace\textbf{#2}\par}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\ee}{\mathcal E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\lean}[1]{\texttt{\small #1}}
+\newcommand{\aux}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv\enspace #1}}}
+\newcommand{\doi}[1]{\mbox{\href{https://doi.org/#1}{#1}}}
+\begin{document}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{4pt}\setlength{\belowdisplayshortskip}{4pt}
+{\sffamily\small\bfseries\color{accent}\B{COMBINATORIA ALGEBRAICA}{ALGEBRAIC COMBINATORICS}\hfill\B{30 de diciembre de 2026}{30 December 2026}\par}
+\vspace{7pt}
+{\sffamily\bfseries\color{ink}\fontsize{23}{26}\selectfont\raggedright
+\B{Ocho momentos para reconocer un espectro\\en el problema de Ramsey para libros}{Eight moments for spectral recognition\\in book Ramsey graphs}\par}
+\vspace{3pt}
+{\sffamily\large Juan Luis Linares Oyarzún\hfill\small\href{https://orcid.org/0009-0007-6510-8409}{ORCID 0009-0007-6510-8409}\par}
+
+\medskip
+\hi{\B{Resumen.}{Abstract.}}
+\B{Estudiamos en S1N grafos simples de orden $8h+2$. Si las siete primeras trazas coinciden con las del modelo, la octava tiene una cota inferior que se alcanza exactamente al recuperar todo el espectro. El exceso cuenta ciclos de longitud cuatro en el déficit. La igualdad es realizable si y solo si existe un grafo de conferencia de orden $4h+1$. Dos coloraciones críticas de orden 26 muestran que siete trazas no bastan. Incluimos las pruebas en Lean.}
+{In S1N we study simple graphs of order $8h+2$. When the first seven traces match the model, the eighth has a lower bound attained exactly at the target spectrum. The excess counts four-cycles in the deficit graph. Equality is realisable if and only if a conference graph of order $4h+1$ exists. Two critical colourings on 26 vertices show that seven traces do not suffice. We include Lean proofs.}
+
+\sub{Teorema principal}{Main theorem}
+\B{Sea $h\ge1$ entero. Pongamos $m=2h$, $p=4h+1$ y $n=2p$. Un libro $B_j$ consta de $j$ triángulos con una arista común. Sea $A$ la adyacencia roja de cualquier grafo simple de orden $n$, con las aristas restantes azules. Escribimos $T_j=\tr A^j$. Sea $T_j^*$ la suma de potencias de las raíces, con multiplicidades, de}
+{Let $h\ge1$ be an integer. Set $m=2h$, $p=4h+1$ and $n=2p$. A book $B_j$ consists of $j$ triangles sharing an edge. Let $A$ be the red adjacency matrix of any simple graph on $n$ vertices, with remaining edges blue. Write $T_j=\tr A^j$. Let $T_j^*$ be the power sum of the roots, with multiplicities, of}
+\begin{equation}
+ \chi_*(t)=t(t-2m)\big[(t^2+t-m)^2-(t^2+t-m)-h\big]^m .
+\end{equation}
+\thm{1}{\B{Si $T_j=T_j^*$ para $1\le j\le 7$, se cumplen las siguientes conclusiones.}
+{If $T_j=T_j^*$ for $1\le j\le 7$, the following conclusions hold.}}
+\begin{enumerate}
+\setlength{\itemsep}{3pt}
+\item \B{La coloración es crítica para $(B_m,B_{m+1})$. La matriz de déficit $D=m(I+J)-A^2-A$ es la adyacencia de un grafo $m$-regular.}
+{The colouring is critical for $(B_m,B_{m+1})$. The deficit matrix $D=m(I+J)-A^2-A$ is the adjacency matrix of an $m$-regular graph.}
+\item \B{Si $q$ cuenta ciclos simples de longitud cuatro sin orientación ni inicio fijado y admite cuerdas, entonces}
+{If $q$ counts unoriented simple four-cycles with no distinguished start, allowing chords, then}
+\begin{equation}
+ \boxed{\displaystyle \Delta=T_8-T_8^*=8\left(q(D)-\frac{pm(h-1)^2}{2}\right)\ge0.}
+\end{equation}
+\item \B{Son equivalentes $\Delta=0$, $\chi_A=\chi_*$ y que $D$ sea la unión disjunta de dos grafos de conferencia. En la igualdad $A$ es singular.}
+{The conditions $\Delta=0$, $\chi_A=\chi_*$ and $D$ being a disjoint union of two conference graphs are equivalent. At equality $A$ is singular.}
+\end{enumerate}
+
+\B{Solo se fija el orden y se comparan las trazas. La regularidad, la singularidad en la igualdad y la partición se deducen. El parámetro $p$ puede ser compuesto. No se exige que se conozca un grafo de referencia. Se identifica el espectro, y la clase de isomorfía puede seguir indeterminada.}
+{Only the order and the trace comparisons are prescribed. Regularity, singularity at equality and the partition are conclusions. The integer $p$ may be composite. No reference graph is required as input. The spectrum is identified even when the isomorphism class remains undetermined.}
+
+\sub{El umbral en 26 vértices}{The threshold on 26 vertices}
+\B{En la sección 4 los dos grafos tienen los mismos $T_1,\ldots,T_7$. Los valores de $T_8$ son $430\,121\,016$ y $430\,121\,224$. El segundo déficit contiene 26 ciclos más, lo que explica la diferencia de \hi{208} recorridos cerrados.}
+{In Section 4 the two graphs have identical $T_1,\ldots,T_7$. Their $T_8$ values are $430\,121\,016$ and $430\,121\,224$. The second deficit contains 26 more four-cycles, accounting for the difference of \hi{208} closed walks.}
+
+\newpage
+\head{1\quad De cuatro trazas a la regularidad}{1\quad From four traces to regularity}
+\B{Escribamos $Z=A^2+A$, $z_{ij}=Z_{ij}$, $d_i=\sum_j A_{ij}$ y $J=\one\one^\top$. Para un grafo simple de orden $n=4m+2$ definimos}
+{Write $Z=A^2+A$, $z_{ij}=Z_{ij}$, $d_i=\sum_j A_{ij}$ and $J=\one\one^\top$. For a simple graph of order $n=4m+2$ put}
+\[
+ \ee=T_4+2T_3+(1-8m^2)T_2+nm(12m^2-3m-1).
+\]
+\hi{\B{Identidad.}{Identity.}}
+\B{La suma siguiente recorre pares ordenados.}{The following sum is over ordered pairs.}
+\begin{equation}
+ \ee=2m\sum_i(d_i-2m)^2+
+       \sum_{i\ne j}(z_{ij}-m)(z_{ij}-m+1).
+\end{equation}
+\B{En efecto, $z_{ii}=d_i$ y $\sum_i d_i=T_2$. Al contar caminos de dos pasos por su vértice central y desarrollar la traza de $Z^2$ se obtiene}
+{Indeed, $z_{ii}=d_i$ and $\sum_i d_i=T_2$. Counting two-step walks by their middle vertex and expanding the trace of $Z^2$ yields}
+\[
+ \sum_{i\ne j}z_{ij}=\sum_i d_i^2,\qquad
+ \sum_{i\ne j}z_{ij}^2=T_4+2T_3+T_2-\sum_i d_i^2 .
+\]
+\B{La sustitución prueba (3). Ambos sumandos son no negativos por integridad.}
+{Substitution proves (3). Both terms are nonnegative by integrality.}
+
+\sub{Aplicación al polinomio objetivo}{Applying the target polynomial}
+\B{Pongamos $u=(p+\sqrt p)/2$ y $v=(p-\sqrt p)/2$. Al retirar $2m$ y cero, quedan las raíces de $t^2+t=u$ y $t^2+t=v$, cada una repetida $m$ veces. Por tanto, para $j=1,2$, la suma de las potencias $j$ de $t^2+t$ en (1) es}
+{Set $u=(p+\sqrt p)/2$ and $v=(p-\sqrt p)/2$. Removing $2m$ and zero leaves the roots of $t^2+t=u$ and $t^2+t=v$, each repeated $m$ times. Thus for $j=1,2$ the sum of the $j$th powers of $t^2+t$ over the roots in (1) is}
+\[
+ (4m^2+2m)^j+2m(u^j+v^j).
+\]
+\B{Con $u+v=p$ y $uv=ph$, se sigue $T_2=2mn$ y $T_4+2T_3=n(4m^3+3m^2-m)$. Así $\ee=0$. Por (3), $d_i=2m$ y $z_{ij}\in\{m-1,m\}$ para $i\ne j$. El déficit $D=m(I+J)-Z$ tiene diagonal nula, entradas binarias y suma de fila $m$.}
+{Using $u+v=p$ and $uv=ph$ gives $T_2=2mn$ and $T_4+2T_3=n(4m^3+3m^2-m)$. Thus $\ee=0$. By (3), $d_i=2m$ and $z_{ij}\in\{m-1,m\}$ for $i\ne j$. The deficit $D=m(I+J)-Z$ has zero diagonal, binary entries and row sum $m$.}
+
+\sub{Por qué los grafos son críticos}{Why the graphs are critical}
+\B{Una arista roja tiene $z_{ij}-1\le m-1$ vecinos rojos comunes. En una arista azul, los vecinos azules comunes son $n-2-d_i-d_j+(A^2)_{ij}=z_{ij}\le m$. La cota $r(B_m,B_{m+1})\le4m+3$ de Rousseau y Sheehan [1] garantiza que el orden de la coloración es máximo. La existencia de una entrada con las trazas requeridas es parte de la hipótesis condicional.}
+{A red edge has $z_{ij}-1\le m-1$ common red neighbours. On a blue edge there are $n-2-d_i-d_j+(A^2)_{ij}=z_{ij}\le m$ common blue neighbours. The bound $r(B_m,B_{m+1})\le4m+3$ of Rousseau and Sheehan [1] ensures that the colouring has maximum order. The argument is conditional on the existence of an input with the prescribed traces.}
+
+\B{La matriz de Seidel $S=J-I-2A$ verifica $S^2=(n-1)I-4D$. Esto sitúa el cálculo en el marco de las construcciones de conferencia de [2,3].}
+{The Seidel matrix $S=J-I-2A$ satisfies $S^2=(n-1)I-4D$. This puts the calculation in the setting of the conference constructions in [2,3].}
+
+\newpage
+\head{2\quad El paso de siete a ocho}{2\quad From seven moments to eight}
+\hi{\B{Lema de cinco valores.}{Five-point lemma.}}
+\B{Sean $a,b<0<c,d$ cuatro números distintos. Sea $Y$ el multiconjunto con $m$ copias de cada uno y una sola copia de cero. Si $X$ consta de $4m+1$ reales con las mismas siete primeras sumas de potencias que $Y$ y octava suma menor o igual, entonces $X=Y$.}
+{Take four distinct numbers $a,b<0<c,d$. Let $Y$ contain $m$ copies of each and a single zero. Suppose $X$ consists of $4m+1$ reals with the same first seven power sums as $Y$ and eighth power sum at most that of $Y$. Then $X=Y$.}
+
+\hi{\B{Construcción.}{Construction.}}
+\B{Damos una prueba algebraica de la cota de tipo Chebyshev--Markov--Stieltjes que necesitamos [4]. Para listas $L$ de números negativos y $R$ de números no negativos, construimos $f=f_{L,R}$ con $f_{\varnothing,R}=0$ y $f_{L,\varnothing}=1$ para $L$ no vacía. Con primeras entradas $\ell,r$ y colas $L',R'$ ponemos}
+{We give an algebraic proof of the Chebyshev--Markov--Stieltjes type bound needed here [4]. For lists $L$ of negative and $R$ of nonnegative numbers, set $f_{\varnothing,R}=0$ and $f_{L,\varnothing}=1$ for nonempty $L$. With first entries $\ell,r$ and tails $L',R'$ put}
+\begin{equation}
+ f_{L,R}(x)=\frac{(x-\ell)f_{L',R}(x)+(r-x)f_{L,R'}(x)}{r-\ell}.
+\end{equation}
+\B{Por inducción el grado es a lo sumo $k=|L|+|R|-1$ y $(-1)^{|R|}[x^k]f\ge0$. En efecto, en el grado más alto el segundo hijo entra con signo opuesto. También}
+{Induction bounds the degree by $k=|L|+|R|-1$ and gives $(-1)^{|R|}[x^k]f\ge0$, since the second child has the opposite leading sign. Moreover}
+\[
+ 1-f(x)=\prod_{\ell\in L}(x-\ell)\,U(x),\qquad
+ f(x)=\prod_{r\in R}(r-x)\,V(x).
+\]
+\B{Para ambas listas no vacías, $U>0$ si $x<0$ y $V>0$ si $x>0$. Tras extraer los productos en (4), los numeradores son $U_1+(r-x)U_2$ y $(x-\ell)V_1+V_2$. Los índices siguen el orden de los dos términos. La inducción empieza con $(U,V)=(1,0)$ o $(0,1)$.}
+{For nonempty lists $U>0$ when $x<0$ and $V>0$ when $x>0$. Factoring out the products in (4) gives numerators $U_1+(r-x)U_2$ and $(x-\ell)V_1+V_2$, indexing the two terms in order. Induction starts with $(U,V)=(1,0)$ or $(0,1)$.}
+
+\hi{\B{Conteo entero.}{Integer count.}}
+\B{Tomemos $L=(a,a,b,b)$ y $R=(0,c,c,d,d)$. Entonces $f\le\mathbf1_{x<0}$, con igualdad exactamente en los cinco nodos. El coeficiente de $x^8$ es no positivo. Por las hipótesis,}
+{Take $L=(a,a,b,b)$ and $R=(0,c,c,d,d)$. Then $f\le\mathbf1_{x<0}$ with equality exactly at the five nodes. The coefficient of $x^8$ is nonpositive. By hypothesis,}
+\[
+ \#\{x\in X:x<0\}\ \ge\ \sum_{x\in X} f(x)\ \ge\ \sum_{y\in Y}f(y)=2m.
+\]
+\B{Si hay un valor fuera de los nodos, la primera desigualdad es estricta. Reflejando todos los valores se obtiene la misma conclusión para los positivos. Habría al menos $2m+1$ de cada signo, imposibles en $4m+1$ lugares. Sobre los nodos, las potencias de cero a cuatro determinan las multiplicidades por interpolación.}
+{An off-node value makes the first inequality strict. Reflection gives the same conclusion for positive entries. At least $2m+1$ of each sign cannot fit into $4m+1$ places. On the nodes, powers zero through four determine the multiplicities by interpolation.}\hfill$\square$
+
+\B{Por la sección 1 se puede retirar un valor $2m$ de $A$ y de (1). Quedan las cuatro raíces de las dos cuadráticas, dos de cada signo, y el cero simple del modelo. El lema prueba $\Delta\ge0$ y $\Delta=0\iff\chi_A=\chi_*$.}
+{Section 1 allows us to remove one $2m$ from $A$ and from (1). The model has four quadratic roots, two of each sign, and a simple zero. The lemma proves $\Delta\ge0$ and $\Delta=0\iff\chi_A=\chi_*$.}
+
+\newpage
+\head{3\quad El exceso cuenta ciclos}{3\quad The excess counts cycles}
+\B{Sea $\tau=\tau(D)$ el número de triángulos. En $\one^\perp$ se cumple $D=mI-A^2-A$ y sobre las constantes $D$ toma el valor $m$. Si $\lambda$ recorre el espectro rojo con una copia de $2m$ retirada, entonces}
+{Let $\tau=\tau(D)$ count triangles. On $\one^\perp$ we have $D=mI-A^2-A$, while on constants $D$ acts by $m$. As $\lambda$ runs over the red spectrum with one copy of $2m$ removed,}
+\[
+ \tr D^j=m^j+\sum_\lambda(m-\lambda^2-\lambda)^j.
+\]
+\B{En el modelo el espectro transformado consta de $m$ dos veces y $\rho_\pm=(-1\pm\sqrt p)/2$ con multiplicidad $2m$ cada uno. Las trazas hasta orden tres quedan fijadas y el término de grado ocho en la cuarta tiene coeficiente uno. Con $\rho_++\rho_-=-1$ y $\rho_+\rho_-=-h$ se obtiene}
+{For the model the transformed spectrum consists of $m$ twice and $\rho_\pm=(-1\pm\sqrt p)/2$ each with multiplicity $2m$. Traces through order three are fixed and the degree-eight term in the fourth has coefficient one. Since $\rho_++\rho_-=-1$ and $\rho_+\rho_-=-h$,}
+\begin{align*}
+ 6\tau(D)=\tr D^3 &= nm(h-1),\\
+ nm(2m-1)+8q(D)=\tr D^4 &= 2m^4+2m(1+4h+2h^2)+\Delta .
+\end{align*}
+\B{Los recorridos cerrados de cuatro pasos que repiten un vértice intermedio o vuelven al inicio al segundo paso aportan $m(m-1)+m^2$ por inicio. Cada ciclo simple aporta ocho. Al simplificar se obtiene (2) y la desigualdad equivalente}
+{Four-step closed walks repeating an intermediate vertex or returning to the start on step two contribute $m(m-1)+m^2$ per start. Each simple cycle contributes eight. Simplifying gives (2) and the equivalent bound}
+\begin{equation}
+ 2q(D)+3\tau(D)=pmh(h-1)+\Delta/4\ \ge\ pmh(h-1).
+\end{equation}
+
+\sub{La estructura en la igualdad}{Structure at equality}
+\B{Un grafo de conferencia de orden $p$ es $m$-regular y su adyacencia $C$ satisface $C^2+C=h(I+J)$. Sea $W=D^2+D-hI$ y $c=hp$. Por las trazas anteriores}
+{A conference graph of order $p$ is $m$-regular and its adjacency $C$ satisfies $C^2+C=h(I+J)$. Set $W=D^2+D-hI$ and $c=hp$. By the preceding traces}
+\[
+ W_{ii}=h,\qquad W\one=c\one,\qquad \tr W^2=2c^2+\Delta .
+\]
+\B{Si $\Delta=0$, la sección 2 da un vector no nulo $z$ con $Az=0$. Por regularidad, $z\perp\one$ y $Dz=mz$. Para la proyección ortogonal $P$ sobre $\langle\one,z\rangle$ resulta}
+{If $\Delta=0$, Section 2 gives a nonzero $z$ with $Az=0$. Regularity gives $z\perp\one$ and $Dz=mz$. For the orthogonal projection $P$ onto $\langle\one,z\rangle$,}
+\[
+ \|W-cP\|_F^2=\tr W^2-2c^2=0.
+\]
+\B{Así $W=cP$. Su diagonal fuerza $z_i^2=\|z\|^2/n$. Los signos de $z$ dan dos clases de tamaño $p$ y $Dz=mz$ excluye aristas de $D$ entre ellas. En cada bloque $W=hJ_p$, que da la identidad de conferencia. Recíprocamente dos bloques de conferencia dan $\tr W^2=2c^2$. Esto termina el teorema.}
+{Thus $W=cP$. Its diagonal forces $z_i^2=\|z\|^2/n$. The signs of $z$ give two classes of size $p$, and $Dz=mz$ excludes edges of $D$ across them. On each block $W=hJ_p$, giving the conference identity. Conversely two conference blocks yield $\tr W^2=2c^2$. This completes the theorem.}\hfill$\square$
+
+
+\sub{Cuándo existe un grafo con esas ocho trazas}{When are the eight traces realisable?}
+\B{Existe si y solo si hay un grafo de conferencia de orden $p$. El teorema da la necesidad. Para la suficiencia usemos la construcción de [3, \S3.1] con adyacencia $C$ de conferencia,}
+{A realisation exists if and only if there is a conference graph of order $p$. Necessity follows from the theorem. For sufficiency use the construction of [3, \S3.1] with conference adjacency $C$,}
+\[
+ A=\begin{pmatrix} C&C\\ C&J-I-C\end{pmatrix},\qquad D=C\oplus C.
+\]
+\B{Las constantes de las dos partes dan $2m,0$. Sobre $\mathbf1^\perp$, $C$ tiene valores propios $\rho_\pm$ con multiplicidad $m$ por su ecuación y su traza. Cada vector propio de valor $\rho$ da un bloque de orden dos con traza $-1$ y determinante $\rho-m$. El producto de los factores $t^2+t-m+\rho$ da la cuártica de (1).}
+{The two block constants give $2m,0$. On $\mathbf1^\perp$, the equation and trace of $C$ give $\rho_\pm$ with multiplicity $m$ each. Every eigenvector with eigenvalue $\rho$ yields a two-dimensional block with trace $-1$ and determinant $\rho-m$. Multiplying the two factors $t^2+t-m+\rho$ gives the quartic in (1).}
+\newpage
+\head{4\quad Dos coloraciones que separan siete de ocho}{4\quad Two colourings separating seven from eight}
+\B{Tomemos $h=3$, $m=6$ y $p=13$. Sobre dos copias de $\mathbb Z/13\mathbb Z$ usemos como diferencias rojas internas $Q=\{\pm1,\pm3,\pm4\}$ en la primera y $N=\{\pm2,\pm5,\pm6\}$ en la segunda. El par entre $i$ de la primera copia y $j$ de la segunda es rojo si $j-i\in L$. Fijamos las dos opciones}
+{Take $h=3$, $m=6$ and $p=13$. On two copies of $\mathbb Z/13\mathbb Z$ take internal red differences $Q=\{\pm1,\pm3,\pm4\}$ in the first and $N=\{\pm2,\pm5,\pm6\}$ in the second. A pair between $i$ in the first copy and $j$ in the second is red if $j-i\in L$. Use the two choices}
+\[
+ L=N\quad\text{\B{o}{or}}\quad L=Y=\{0,1,2,4,6,7\}.
+\]
+\B{En ambos casos $T_1,\ldots,T_7$ coinciden con las potencias de (1).}{In both cases $T_1,\ldots,T_7$ agree with the power sums of (1).}
+\[
+ (0,312,1482,22152,245700,2999490,35795214).
+\]
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrrl@{}}
+\toprule
+$L$ & $\tau(D)$ & $q(D)$ & $T_8$ & $\Delta$ & $\chi_A=\chi_*$\\
+\midrule
+$N$ &52&156&430\,121\,016&0&\B{Sí}{Yes}\\
+$Y$ &52&182&430\,121\,224&\hi{208}&\B{No}{No}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\sub{Comprobación algebraica del ejemplo}{An algebraic check of the example}
+\B{Identifiquemos los conjuntos con sus matrices circulantes. Vale $Q+N=J-I$ y $Q^2+Q=N^2+N=3(I+J)$. Con $C_L(d)=|L\cap(L+d)|$, la multiplicación por bloques da}
+{Identify sets with their circulant matrices. We have $Q+N=J-I$ and $Q^2+Q=N^2+N=3(I+J)$. With $C_L(d)=|L\cap(L+d)|$, block multiplication gives}
+\[
+ A_L=\begin{pmatrix}Q&L\\L^\top&N\end{pmatrix},\qquad
+ D_L=U_L\oplus U_L,\qquad U_L(d)=3-C_L(d)\quad(d\ne0).
+\]
+\B{Para $d=1,\ldots,6$ las cuentas $C_N$ son $(3,2,3,3,2,2)$ y $C_Y$ son $(3,3,2,2,2,3)$. Por ello $U_N=N$ y $U_Y=\{\pm3,\pm4,\pm5\}$. Cada componente conserva 26 triángulos. Contando pares de vecinos comunes, sus ciclos de cuatro pasan de 78 a 91.}
+{For $d=1,\ldots,6$ the counts $C_N$ are $(3,2,3,3,2,2)$ and $C_Y$ are $(3,3,2,2,2,3)$. Thus $U_N=N$ and $U_Y=\{\pm3,\pm4,\pm5\}$. Each component retains 26 triangles. Counting common-neighbour pairs gives 78 and 91 four-cycles per component.}
+
+\B{En cada frecuencia no trivial de las circulantes, el bloque rojo tiene traza $-1$ y cumple $t^2+t=6-\lambda$, con $\lambda$ el valor propio de $U_L$. Las sumas de potencias de sus dos raíces obedecen $P_k=-P_{k-1}+(6-\lambda)P_{k-2}$, $P_0=2$, $P_1=-1$. Hasta $k=7$ el grado en $\lambda$ es a lo sumo tres. Bastan el orden, el grado y los triángulos de $U_L$. El bloque trivial aporta siempre $12,0$ y $N$ es de conferencia.}
+{At each nontrivial circulant frequency the red block has trace $-1$ and satisfies $t^2+t=6-\lambda$, with $\lambda$ the eigenvalue of $U_L$. The power sums of its two roots satisfy $P_k=-P_{k-1}+(6-\lambda)P_{k-2}$, $P_0=2$, $P_1=-1$. Through $k=7$ the degree in $\lambda$ is at most three. The order, degree and triangle count of $U_L$ suffice. The trivial block always contributes $12,0$ and $N$ is a conference graph.}
+
+\B{Por tanto, ocho es el menor umbral uniforme para reconocer este espectro mediante un tramo inicial de trazas. Esto deja abierta la longitud mínima para cada orden por separado.}
+{Hence eight is the least uniform threshold for recognising this spectrum from an initial segment of traces. The minimum for each separate order can differ.}
+
+\sub{Qué queda indeterminado}{What remains undetermined}
+\B{Sustituyamos $N$ por $X=\{1,2,3,5,6,9\}$ de [8, ejemplo 3.4]. Como $C_X=C_N$, coinciden el déficit y todas las trazas. El criterio de [9] exige $X=N+a$ para que exista un isomorfismo. Sumar los elementos módulo 13 fuerza $6a=0$, pero $X\ne N$. Así, incluso el espectro completo puede dejar indeterminado el grafo.}
+{Replace $N$ by $X=\{1,2,3,5,6,9\}$ from [8, Example 3.4]. Since $C_X=C_N$, the deficit and all traces agree. The criterion in [9] requires $X=N+a$ for isomorphism. Summing elements modulo 13 forces $6a=0$, yet $X\ne N$. Thus even the full spectrum can leave the graph undetermined.}
+
+\newpage
+\head{5\quad Alcance de la desigualdad de ciclos}{5\quad Scope of the cycle inequality}
+\B{La condición sobre las trazas de $A$ en (5) sustituye una condición de desconexión sobre $D$. Conviene distinguirlas. Sea $F$ cualquier grafo simple $m$-regular de orden $2p$, con adyacencia $M$, $s$ componentes de tamaños $r_i$, $V=M^2+M-hI$ y $c=hp$. Un recuento de recorridos da}
+{The trace condition on $A$ in (5) replaces a disconnection condition on $D$. To distinguish them, let $F$ be any simple $m$-regular graph of order $2p$, with adjacency $M$, component sizes $r_1,\ldots,r_s$, $V=M^2+M-hI$ and $c=hp$. Counting walks gives}
+\[
+ B(F):=4\big(2q(F)+3\tau(F)-pmh(h-1)\big)=\tr V^2-2c^2.
+\]
+\B{Cada componente aporta un valor propio $c$. Si $s\ge2$, entonces $B(F)\ge0$. La igualdad fuerza exactamente dos componentes y en cada una $V=(c/r_i)J$. Su diagonal $h$ obliga a que $r_i=p$. La igualdad caracteriza de nuevo dos grafos de conferencia.}
+{Each component contributes an eigenvalue $c$. If $s\ge2$, then $B(F)\ge0$. Equality forces precisely two components, with $V=(c/r_i)J$ in each. The diagonal $h$ forces $r_i=p$. Equality again characterises two conference graphs.}
+
+\sub{Refinamiento entero por componentes}{An integer refinement by component size}
+\B{En un bloque cualquiera $M_i$ de orden $r$, escribamos $z_{ab}=(M_i^2+M_i)_{ab}$. Para cada entero $d$ hay una identidad exacta con los recuentos del bloque.}
+{In any block $M_i$ of order $r$, write $z_{ab}=(M_i^2+M_i)_{ab}$. For any integer $d$ the counts within this block satisfy an exact identity.}
+\[
+ 8q+12\tau-rd\big[8h^2-(r-1)(d+1)\big]=
+ \sum_{a\ne b}(z_{ab}-d)(z_{ab}-d-1)\ge0.
+\]
+\B{El desarrollo de (3) da la identidad. Hay igualdad si y solo si cada $z_{ab}$ fuera de la diagonal es $d$ o $d+1$. La parábola en $d$ tiene vértice en $4h^2/(r-1)-1/2$, de modo que $d=\lfloor4h^2/(r-1)\rfloor$ maximiza la cota entera.}
+{Expansion as in (3) gives the identity. Equality holds exactly when every off-diagonal $z_{ab}$ is $d$ or $d+1$. The quadratic in $d$ has vertex $4h^2/(r-1)-1/2$, so $d=\lfloor4h^2/(r-1)\rfloor$ maximises the integer bound.}
+
+\B{Sea $e_i$ el residuo de $c-h$ módulo $r_i-1$, entre $0$ y $r_i-2$. Entonces}
+{Let $e_i$ be the remainder of $c-h$ modulo $r_i-1$, between $0$ and $r_i-2$. Then}
+\begin{equation}
+ B(F)\ge (s-2)c^2+
+ \sum_{i=1}^s \frac{h^2(r_i-p)^2+r_i e_i(r_i-1-e_i)}{r_i-1}.
+\end{equation}
+\B{En cada fila del bloque de orden $r_i$, los $r_i-1$ enteros fuera de la diagonal suman $c-h$. Si dos difieren en al menos dos, acercarlos una unidad reduce la suma de cuadrados. El mínimo por fila fuera de la diagonal es $((c-h)^2+e_i(r_i-1-e_i))/(r_i-1)$. Añadir $h^2$ por fila y sumar prueba (6). Se alcanza la cota exactamente cuando en cada fila del bloque las entradas fuera de la diagonal difieren a lo sumo en uno.}
+{In each row of a block of order $r_i$, the $r_i-1$ off-diagonal integers sum to $c-h$. Moving two entries at distance at least two one unit closer decreases their sum of squares. The off-diagonal row minimum is $((c-h)^2+e_i(r_i-1-e_i))/(r_i-1)$. Adding $h^2$ per row and summing proves (6). Equality holds precisely when off-diagonal entries within each block row differ by at most one.}
+
+\sub{Un contraejemplo con el número correcto de triángulos}{A counterexample with the prescribed triangle count}
+\B{Tomemos $h=2$ y el grafo de líneas del prisma hexagonal. Sus vértices son las 18 aristas del prisma, adyacentes si tienen un extremo común. Es conexo y de grado cuatro. El prisma es cúbico y sin triángulos, así que sus doce estrellas dan los doce triángulos del grafo de líneas. Sus seis caras laterales dan seis ciclos de longitud cuatro. El recuento directo se verifica también en Lean.}
+{For $h=2$ take the line graph of the hexagonal prism. Its vertices are the 18 edges of the prism, adjacent when they share an endpoint. It is connected and 4-regular. The prism is cubic and triangle-free, so its twelve vertex stars give the twelve triangles of the line graph. Its six lateral faces give six four-cycles. A direct count is also verified in Lean.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+\B{Grafo}{Graph}&\B{Grado}{Degree}&$\tau$&$q$&$2q+3\tau$\\
+\midrule
+\B{Dos grafos de conferencia de orden 9}{Two conference graphs of order 9}&4&12&18&72\\
+\B{Grafo de líneas del prisma}{Line graph of the prism}&4&12&6&\hi{48}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\B{Así, orden, grado y triángulos correctos todavía permiten $48<72$. El grafo de líneas no puede ser el déficit de una entrada con las siete trazas. La cota (5) restringe qué grafos se pueden realizar como déficits.}
+{Thus the prescribed order, degree and triangle count still allow $48<72$. The line graph cannot be the deficit of an input with the seven traces. Bound (5) restricts which graphs can be realised as deficits.}
+
+\newpage
+\head{6\quad Antecedentes y alcance}{6\quad Prior results and scope}
+\sub{Una segunda deducción del umbral}{A second derivation of the threshold}
+\B{La parte abstracta del argumento de ocho momentos se deduce también de un resultado de Meguerditchian [5], expuesto por Rainer [6, definición 3.3.2 y teorema 3.3.6]. Lo detallamos para precisar el alcance de la aportación. Un polinomio hiperbólico es aquí un polinomio mónico con todas las raíces reales.}
+{The abstract eight-moment argument also follows from a result of Meguerditchian [5] as presented by Rainer [6, Definition 3.3.2 and Theorem 3.3.6]. We spell out this connection to clarify the scope of the contribution. Here a hyperbolic polynomial is monic with only real roots.}
+
+\B{Retirado el valor propio $2m$, el polinomio objetivo $P$ tiene grado $d=4m+1$ y multiplicidades en orden decreciente $(m,m,1,m,m)$. Como $m\ge2$, solo hay una sucesión impar interior de multiplicidades uno. En la notación de [6],}
+{After removing the eigenvalue $2m$, the target polynomial $P$ has degree $d=4m+1$ and descending multiplicities $(m,m,1,m,m)$. Since $m\ge2$, there is just one odd internal run of ones. In the notation of [6],}
+\[
+ s_P=1+4(m-2)=d-8.
+\]
+\B{El número de unos iniciales es cero, que es par. Fijar las siete primeras trazas hace que el polinomio candidato sea $P+R$, con $\deg R\le s_P$. Las identidades de Newton dan $[t^{s_P}]R=-\Delta/8$. El teorema citado prohíbe un coeficiente positivo en ese grado y cualquier perturbación no nula de grado menor que conserve todas las raíces reales. Así vuelve a obtenerse el signo de $\Delta$ y el caso de igualdad.}
+{The leading run of ones has length zero, which is even. Fixing the first seven traces makes the candidate polynomial $P+R$ with $\deg R\le s_P$. Newton's identities give $[t^{s_P}]R=-\Delta/8$. The cited theorem rules out a positive coefficient at this degree and any nonzero perturbation of lower degree preserving real-rootedness. This recovers the sign of $\Delta$ and the equality case.}
+
+\sub{La desigualdad para grafos disconexos}{The bound for disconnected graphs}
+\B{La parte continua de (6) se desprende de la cota para energía de Seidel de Guterman y Saha [7, sección 3] con exponente cuatro. En un bloque de tamaño $r$, sea $S_r=J-I-2M_i$. Sobre el complemento de las constantes, $V=(S_r^2-pI)/4$. Allí la suma de los valores propios de $V$ es $rh-c$. La desigualdad de medias cuadráticas aporta $(rh-c)^2/(r-1)$ a la cota de $\tr V^2$, además de $c^2$ en las constantes. El resto entero de (6) proviene de equilibrar las entradas discretas.}
+{The continuous part of (6) follows from the Seidel energy bound of Guterman and Saha [7, Section 3] at exponent four. On a block of size $r$ let $S_r=J-I-2M_i$. On the orthogonal complement of the constants, $V=(S_r^2-pI)/4$. There the eigenvalues of $V$ sum to $rh-c$. The quadratic mean inequality contributes $(rh-c)^2/(r-1)$ to the bound for $\tr V^2$, in addition to $c^2$ on the constants. The remainder in (6) comes from balancing the integer entries.}
+
+\sub{Aporte en el problema de los libros}{Contribution to the book problem}
+\B{Ya se conocían $r(B_6,B_7)=27$ [2], la construcción de conferencia [3] y la multiplicidad de grafos críticos [10]. En [11, teorema 11] contamos ciclos en la coloración original. Aquí deducimos la identidad del octavo momento con los ciclos del déficit, la necesidad de dos componentes de conferencia en la igualdad y la insuficiencia de siete trazas entre coloraciones críticas. No hemos podido confirmar si estos enunciados exactos ya se publicaron.}
+{The value $r(B_6,B_7)=27$ [2], the conference construction [3] and the existence of many critical graphs [10] were known. In [11, Theorem 11] we counted cycles of the original colouring. Here we derive the eighth-moment identity with deficit cycles, the necessity of two conference components at equality and the failure of seven traces within critical colourings. We could not establish whether these precise statements have appeared before.}
+
+\newpage
+\head{7\quad Verificación formal y referencias}{7\quad Formal verification and references}
+\B{Lean 4.29.1 y \lean{leanchecker} verificaron 50 módulos, incluidos 17 compartidos con [9]. Las 103 consultas de axiomas sólo registran axiomas estándar. El suplemento incluye fuentes, verificadores y resultados.}
+{Lean 4.29.1 and \lean{leanchecker} checked 50 modules, including 17 shared with [9]. The 103 axiom reports list only standard axioms. The supplement includes sources, check scripts and results.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+\B{Resultado}{Result} & \B{Declaración en \lean{Libro.Ocho}}{Declaration in \lean{Libro.Ocho}}\\
+\midrule
+\B{Interpolación y recuento}{Interpolation and counting}&\lean{interp}, \lean{cinco}\\
+\B{Regularidad y umbral}{Regularity and threshold}&\lean{costeCero}, \lean{minimo}\\
+\B{Identidades de ciclos}{Cycle identities}&\lean{triangulos}, \lean{cuadrilateros}\\
+\B{Igualdad y teorema 1}{Equality and Theorem 1}&\lean{octavo}, \lean{ochoSinHipotesis}\\
+\B{Cota para déficits}{Deficit bound}&\lean{ciclosSinDesconexion}\\
+\B{Optimalidad en orden 26}{Sharpness at order 26}&\lean{trazasModelo}, \lean{agudo}\\
+\B{Residuo entero}{Integral remainder}&\lean{cotaEntera}, \lean{mejoraRedondeo}\\
+\B{Controles de orden 18}{Controls of order 18}&\lean{limites}, \lean{Prisma.contraejemplo}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\B{La igualdad de sumas de toda función real de los valores propios recupera las multiplicidades mediante indicadores puntuales. En \lean{Libro.Huella}, \lean{marcaTres} y \lean{marcaCuatro} interpretan $6\tau$ y $8q$ como recorridos con inicio y sentido. En \lean{Libro.Ocho}, \lean{componentes} prueba (6) con igualdad caracterizada, \lean{optimoPiso} optimiza el entero y \lean{desconexo} da el caso disconexo con igualdad.}
+{Equality of sums of every real function of the eigenvalues recovers multiplicities by point indicators. In \lean{Libro.Huella}, \lean{marcaTres} and \lean{marcaCuatro} interpret $6\tau$ and $8q$ as oriented walks with a marked start. In \lean{Libro.Ocho}, \lean{componentes} proves (6) with its equality criterion, \lean{optimoPiso} optimises the integer and \lean{desconexo} handles disconnected graphs including equality.}
+
+\B{En \lean{Libro.Orden}, \lean{realizacionOcho} prueba la equivalencia de la sección 3, \lean{ciclos26} verifica los recuentos y \lean{testigo13} el par cospectral. El cálculo alternativo por frecuencias, la interpretación geométrica del prisma, la vía de Meguerditchian y la revisión histórica quedan en el texto.}
+{In \lean{Libro.Orden}, \lean{realizacionOcho} proves the equivalence in Section 3, \lean{ciclos26} verifies the counts and \lean{testigo13} the cospectral pair. The alternative frequency argument, prism geometry, the Meguerditchian argument and literature review are given in the text.}
+
+{\footnotesize\color{mute}
+\B{Juan Luis Linares Oyarzún planteó el problema y dirigió la investigación. Codex y Claude asistieron en la derivación, formalización, revisión y escritura. Prepublicación sin arbitraje externo.}
+{Juan Luis Linares Oyarzún posed the problem and directed the research. Codex and Claude assisted with derivation, formalisation, review and writing. This preprint has not undergone external peer review.}\par}
+\sub{Referencias}{References}
+\begingroup\footnotesize\raggedright\linespread{1.01}\selectfont\setlength{\parskip}{2pt}
+\newcommand{\itemref}[2]{\par\hangindent=16pt\hangafter=1\makebox[16pt][l]{[#1]}#2\par}
+\itemref{1}{C. C. Rousseau and J. Sheehan. On Ramsey numbers for books. \emph{J. Graph Theory} 2 (1978), 77--87. \doi{10.1002/jgt.3190020110}.}
+\itemref{2}{W. J. Wesley. Lower bounds for book Ramsey numbers. \emph{Discrete Math.} 349 (2026), 114913. \aux{2410.03625}, Thm.~2.}
+\itemref{3}{S. Chung and W. J. Wesley. Constructions for nearly diagonal book Ramsey numbers. \aux{2610.36522}, \S3.1.}
+\itemref{4}{B. Simon. \href{https://web.ma.utexas.edu/mp_arc/c/08/08-107.pdf\#page=12}{The Christoffel--Darboux kernel}, \S7, Lemma 7.1.}
+\itemref{5}{I. Meguerditchian. A theorem on the escape from the space of hyperbolic polynomials. \emph{Math. Z.} 211 (1992), 449--460. \doi{10.1007/BF02571438}.}
+\itemref{6}{A. Rainer. \href{https://www.mat.univie.ac.at/~armin/publ/roots-lifts.pdf\#page=46}{Perturbation of hyperbolic polynomials and related lifting problems}, \S3.3, Thm.~3.3.6.}
+\itemref{7}{A. Guterman and S. S. Saha. Extremal problems on the $p$-Seidel energy of graphs. \aux{2606.17828}, \S3.}
+\itemref{8}{S. Huczynska and T. Kalaycı. Cyclotomic skew partial difference sets and partial difference families. \aux{2605.19596}, Example 3.4.}
+\itemref{9}{J. L. Linares Oyarzún. \B{Grafos críticos cospectrales para libros consecutivos. Prepublicación}{Cospectral Ramsey-critical graphs for consecutive books. Preprint} (2026). \doi{10.5281/zenodo.25795983}.}
+\itemref{10}{B. Lidick\'y, G. McKinley, F. Pfender and S. Van Overberghe. Small Ramsey numbers for books, wheels, and generalizations. \emph{Electron. J. Combin.} 32(4) (2025), P4.64. \doi{10.37236/13577}.}
+\itemref{11}{J. L. Linares Oyarzún. \B{Una matriz para los números de Ramsey de libros}{A single matrix for book Ramsey numbers}, v1.2.0 (2026). \doi{10.5281/zenodo.25761864}.}
+\endgroup
+\end{document}
